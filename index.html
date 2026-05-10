@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="contenedor">
+    </div>
+    
+    <script>
+
+        fetch('jugadores_tarjetas.json')
+            .then(respuesta => respuesta.json())
+            .then(jugadores => {
+                for (let i = 0; i < jugadores.length; i++) {
+                    let nuevaTarjeta = document.createElement("div");
+
+                    let tituloJugador = document.createElement("h1");
+                    tituloJugador.innerHTML = jugadores[i].nombre;
+                    tituloJugador.setAttribute("style", "text-align: center; font-family: Arial");
+                    nuevaTarjeta.appendChild(tituloJugador);
+
+                    let tituloEdad = document.createElement("h2");
+                    tituloEdad.innerHTML = "Edad: " + jugadores[i].edad;
+                    nuevaTarjeta.appendChild(tituloEdad);
+
+                    let tituloFicha = document.createElement("h3");
+                    tituloFicha.innerHTML = "Ficha: " + jugadores[i].ficha;
+                    nuevaTarjeta.appendChild(tituloFicha);
+
+                    let nuevaFoto = document.createElement("img");
+                    nuevaFoto.src = jugadores[i].foto;
+                    nuevaTarjeta.appendChild(nuevaFoto);
+
+                    document.getElementById("contenedor").appendChild(nuevaTarjeta);
+                }
+            })
+            .catch(error => console.error("Error cargando el JSON:", error));
+    </script>
+</body>
+</html>
